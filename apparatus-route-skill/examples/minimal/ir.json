@@ -1,0 +1,30 @@
+{
+  "schema": "sci-diagram-ir/1",
+  "case_id": "synthetic-minimal-example",
+  "title": "Synthetic feed and recycle example",
+  "language": "en",
+  "diagram_type": "process",
+  "canvas": {"width": 1180, "height": 560, "margin": 64, "background": "#ffffff", "safe_margin": 24},
+  "metadata": {
+    "source_documents": [{"file": "examples/minimal/ir.json", "note": "Synthetic example only"}],
+    "font_family": "Arial, sans-serif",
+    "export": {"png_width": 1770, "formats": ["svg", "png", "pdf"]}
+  },
+  "legend": [
+    {"id": "material", "label": "Material flow", "kind": "material", "color": "#1d4ed8", "style": "solid", "source": {"file": "examples/minimal/ir.json", "locator": "legend"}},
+    {"id": "recycle", "label": "Recycle", "kind": "recycle", "color": "#047857", "style": "dashed", "source": {"file": "examples/minimal/ir.json", "locator": "legend"}}
+  ],
+  "nodes": [
+    {"id": "reservoir", "label": "Reservoir", "shape": "vessel", "annotations": [{"key": "Contents", "value": "Synthetic feed", "source": {"file": "examples/minimal/ir.json", "locator": "nodes.reservoir"}}], "source": {"file": "examples/minimal/ir.json", "locator": "nodes.reservoir"}},
+    {"id": "pump", "label": "Feed pump", "shape": "pump", "source": {"file": "examples/minimal/ir.json", "locator": "nodes.pump"}},
+    {"id": "reactor", "label": "Reactor", "shape": "reactor", "source": {"file": "examples/minimal/ir.json", "locator": "nodes.reactor"}},
+    {"id": "collector", "label": "Collector", "shape": "vessel", "source": {"file": "examples/minimal/ir.json", "locator": "nodes.collector"}}
+  ],
+  "edges": [
+    {"id": "e1", "from": "reservoir", "to": "pump", "kind": "material", "arrow": "end", "source": {"file": "examples/minimal/ir.json", "locator": "edges.e1"}},
+    {"id": "e2", "from": "pump", "to": "reactor", "kind": "material", "arrow": "end", "source": {"file": "examples/minimal/ir.json", "locator": "edges.e2"}},
+    {"id": "e3", "from": "reactor", "to": "collector", "kind": "material", "arrow": "end", "source": {"file": "examples/minimal/ir.json", "locator": "edges.e3"}},
+    {"id": "e4", "from": "reactor", "to": "reservoir", "kind": "recycle", "style": "dashed", "arrow": "end", "label": "Unconverted feed", "source": {"file": "examples/minimal/ir.json", "locator": "edges.e4"}}
+  ],
+  "notes": [{"id": "example-note", "text": "Synthetic example; not an official case.", "source": {"file": "examples/minimal/ir.json", "locator": "notes.example-note"}}]
+}

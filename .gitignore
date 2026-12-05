@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+**/examples/minimal/output/
+.DS_Store
+Thumbs.db
+*.token
+credentials.env
+playground-arm.zip
